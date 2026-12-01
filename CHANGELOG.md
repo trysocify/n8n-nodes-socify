@@ -1,8 +1,8 @@
 ### Changelog
 
-#### 0.1.2
+#### 0.1.3
 
-- Push real Socify node: API action order, TikTok Shop labels, short input aliases.
+- Publish real Socify node (API action order, TikTok Shop labels, short input aliases).
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
