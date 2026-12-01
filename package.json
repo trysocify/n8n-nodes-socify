@@ -1,59 +1,59 @@
 {
-  "name": "n8n-nodes-socify",
-  "version": "0.1.1",
-  "description": "n8n community node for Socify — TikTok & Instagram data",
-  "keywords": [
-    "n8n-community-node-package",
-    "n8n",
-    "socify",
-    "tiktok",
-    "instagram",
-    "social-media",
-    "scraping"
-  ],
-  "license": "MIT",
-  "homepage": "https://trysocify.com",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/trysocify/n8n-nodes-socify.git"
-  },
-  "bugs": {
-    "url": "https://github.com/trysocify/n8n-nodes-socify/issues"
-  },
-  "author": {
-    "name": "Socify",
-    "email": "hello@trysocify.com"
-  },
-  "scripts": {
-    "build": "n8n-node build",
-    "build:watch": "tsc --watch",
-    "dev": "n8n-node dev",
-    "lint": "n8n-node lint",
-    "lint:fix": "n8n-node lint --fix",
-    "release": "n8n-node release",
-    "prepublishOnly": "n8n-node prerelease"
-  },
-  "files": [
-    "dist"
-  ],
-  "n8n": {
-    "n8nNodesApiVersion": 1,
-    "strict": true,
-    "credentials": [
-      "dist/credentials/SocifyApi.credentials.js"
-    ],
-    "nodes": [
-      "dist/nodes/Socify/Socify.node.js"
-    ]
-  },
-  "devDependencies": {
-    "@n8n/node-cli": "^1.4.1",
-    "eslint": "^9.39.4",
-    "prettier": "^3.8.3",
-    "release-it": "^19.0.0",
-    "typescript": "^5.9.3"
-  },
-  "peerDependencies": {
-    "n8n-workflow": "*"
-  }
+	"name": "n8n-nodes-socify",
+	"version": "0.1.2",
+	"description": "n8n community node for Socify — TikTok & Instagram data",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"socify",
+		"tiktok",
+		"instagram",
+		"social-media",
+		"scraping"
+	],
+	"license": "MIT",
+	"homepage": "https://trysocify.com",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/trysocify/n8n-nodes-socify.git"
+	},
+	"bugs": {
+		"url": "https://github.com/trysocify/n8n-nodes-socify/issues"
+	},
+	"author": {
+		"name": "Socify",
+		"email": "hello@trysocify.com"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": false,
+		"credentials": [
+			"dist/credentials/SocifyApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Socify/Socify.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.4.1",
+		"eslint": "^9.39.4",
+		"prettier": "^3.8.3",
+		"release-it": "^19.0.0",
+		"typescript": "^5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
 }

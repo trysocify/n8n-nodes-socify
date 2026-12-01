@@ -95,7 +95,7 @@ const tiktokProperties: INodeProperties[] = [
 		[
 			{ username: 'mrbeast' },
 			{ username: '@ibaillanos' },
-			{ profile_url: 'https://www.tiktok.com/@lego' },
+			{ username: 'https://www.tiktok.com/@lego' },
 		],
 	),
 	inputJsonField(
@@ -105,7 +105,7 @@ const tiktokProperties: INodeProperties[] = [
 		[
 			{ username: 'mrbeast' },
 			{ username: '@ibaillanos' },
-			{ profile_url: 'https://www.tiktok.com/@lego' },
+			{ username: 'https://www.tiktok.com/@lego' },
 		],
 	),
 	additionalAmount('tiktok', ['videosByProfile'], 'Videos to discover per profile. Default 6.', [
@@ -128,7 +128,7 @@ const tiktokProperties: INodeProperties[] = [
 		'JSON array with hashtags (without #) or hashtag URLs.',
 		[
 			{ hashtag: 'dog' },
-			{ hashtag_url: 'https://www.tiktok.com/tag/christmas' },
+			{ hashtag: 'https://www.tiktok.com/tag/christmas' },
 		],
 	),
 	additionalAmount('tiktok', ['videosByHashtag'], 'Videos to discover per hashtag. Default 6.'),
@@ -138,13 +138,13 @@ const tiktokProperties: INodeProperties[] = [
 		'JSON array with keywords or keyword URLs.',
 		[
 			{ keyword: 'dog' },
-			{ keyword_url: 'https://www.tiktok.com/discover/christmas' },
+			{ keyword: 'https://www.tiktok.com/discover/christmas' },
 		],
 	),
 	additionalAmount('tiktok', ['videosByKeyword'], 'Videos to discover per keyword. Default 6.'),
 	inputJsonField('tiktok', ['videosInfo'], 'JSON array with video URLs.', [
 		{
-			video_url: 'https://www.tiktok.com/@mrbeast/video/7707741942771191054',
+			video: 'https://www.tiktok.com/@mrbeast/video/7707741942771191054',
 		},
 	]),
 	inputJsonField(
@@ -153,7 +153,7 @@ const tiktokProperties: INodeProperties[] = [
 		'JSON array with keywords or keyword URLs.',
 		[
 			{ keyword: 'christmas' },
-			{ keyword_url: 'https://shop.tiktok.com/us/s?q=DOG' },
+			{ keyword: 'https://shop.tiktok.com/us/s?q=DOG' },
 		],
 	),
 	additionalAmount(
@@ -163,13 +163,13 @@ const tiktokProperties: INodeProperties[] = [
 	),
 	inputJsonField('tiktok', ['productsByShop'], 'JSON array with shop URLs.', [
 		{
-			shop_url:
+			shop:
 				'https://shop.tiktok.com/us/store/evellyhootd-us/7495152371049859623',
 		},
 	]),
 	inputJsonField('tiktok', ['productsInfo'], 'JSON array with product URLs.', [
 		{
-			product_url:
+			product:
 				'https://shop.tiktok.com/us/pdp/retro-square-fashion-glasses-anti-glare-lightweight/1731622878790455305',
 		},
 	]),
@@ -183,7 +183,7 @@ const instagramProperties: INodeProperties[] = [
 		[
 			{ username: 'mrbeast' },
 			{ username: '@sander_jennings' },
-			{ profile_url: 'https://www.instagram.com/euler' },
+			{ username: 'https://www.instagram.com/euler' },
 		],
 	),
 	inputJsonField(
@@ -191,7 +191,7 @@ const instagramProperties: INodeProperties[] = [
 		['postsByProfile'],
 		'JSON array with usernames (with or without @) or profile URLs.',
 		[
-			{ profile_url: 'https://www.instagram.com/instagram' },
+			{ username: 'https://www.instagram.com/instagram' },
 			{ username: '@cristiano' },
 		],
 	),
@@ -201,14 +201,14 @@ const instagramProperties: INodeProperties[] = [
 		'Posts to discover per profile. Default 6.',
 	),
 	inputJsonField('instagram', ['postsInfo'], 'JSON array with post URLs.', [
-		{ post_url: 'https://www.instagram.com/p/DgIxT9JG6no' },
+		{ post: 'https://www.instagram.com/p/DgIxT9JG6no' },
 	]),
 	inputJsonField(
 		'instagram',
 		['reelsByProfile'],
 		'JSON array with usernames (with or without @) or profile URLs.',
 		[
-			{ profile_url: 'https://www.instagram.com/instagram' },
+			{ username: 'https://www.instagram.com/instagram' },
 			{ username: '@natgeo' },
 		],
 	),
@@ -218,7 +218,7 @@ const instagramProperties: INodeProperties[] = [
 		'Reels to discover per profile. Default 6.',
 	),
 	inputJsonField('instagram', ['reelsInfo'], 'JSON array with reel URLs.', [
-		{ reel_url: 'https://www.instagram.com/reel/DgLBIFYxY4O' },
+		{ reel: 'https://www.instagram.com/reel/DgLBIFYxY4O' },
 	]),
 ];
 
@@ -314,52 +314,52 @@ export class Socify implements INodeType {
 				},
 				options: [
 					{
-						name: 'Products by Keyword',
-						value: 'productsByKeyword',
-						action: 'Get tik tok products by keyword',
-						description: 'Get TikTok Shop products by keyword',
-					},
-					{
-						name: 'Products by Shop',
-						value: 'productsByShop',
-						action: 'Get tik tok products by shop',
-						description: 'Get TikTok Shop products by shop URL',
-					},
-					{
-						name: 'Products Info',
-						value: 'productsInfo',
-						action: 'Get tik tok products info',
-						description: 'Get details about a TikTok Shop product',
-					},
-					{
 						name: 'Profiles Info',
 						value: 'profilesInfo',
-						action: 'Get tik tok profiles info',
+						action: 'Get TikTok profiles info',
 						description: 'Get details about a TikTok profile',
+					},
+					{
+						name: 'Videos by Profile',
+						value: 'videosByProfile',
+						action: 'Get TikTok videos by profile',
+						description: 'Get videos from a TikTok profile',
 					},
 					{
 						name: 'Videos by Hashtag',
 						value: 'videosByHashtag',
-						action: 'Get tik tok videos by hashtag',
+						action: 'Get TikTok videos by hashtag',
 						description: 'Get TikTok videos by hashtag',
 					},
 					{
 						name: 'Videos by Keyword',
 						value: 'videosByKeyword',
-						action: 'Get tik tok videos by keyword',
+						action: 'Get TikTok videos by keyword',
 						description: 'Get TikTok videos by keyword',
-					},
-					{
-						name: 'Videos by Profile',
-						value: 'videosByProfile',
-						action: 'Get tik tok videos by profile',
-						description: 'Get videos from a TikTok profile',
 					},
 					{
 						name: 'Videos Info',
 						value: 'videosInfo',
-						action: 'Get tik tok videos info',
+						action: 'Get TikTok videos info',
 						description: 'Get details about a TikTok video',
+					},
+					{
+						name: 'Tiktok Shop Products by Keyword',
+						value: 'productsByKeyword',
+						action: 'Get TikTok Shop products by keyword',
+						description: 'Get TikTok Shop products by keyword',
+					},
+					{
+						name: 'Tiktok Shop Products by Shop',
+						value: 'productsByShop',
+						action: 'Get TikTok Shop products by shop',
+						description: 'Get TikTok Shop products by shop URL',
+					},
+					{
+						name: 'Tiktok Shop Products Info',
+						value: 'productsInfo',
+						action: 'Get TikTok Shop products info',
+						description: 'Get details about a TikTok Shop product',
 					},
 				],
 				default: 'profilesInfo',
@@ -374,33 +374,33 @@ export class Socify implements INodeType {
 				},
 				options: [
 					{
+						name: 'Profiles Info',
+						value: 'profilesInfo',
+						action: 'Get Instagram profiles info',
+						description: 'Get details about an Instagram profile',
+					},
+					{
 						name: 'Posts by Profile',
 						value: 'postsByProfile',
-						action: 'Get instagram posts by profile',
+						action: 'Get Instagram posts by profile',
 						description: 'Get Instagram posts from a profile',
 					},
 					{
 						name: 'Posts Info',
 						value: 'postsInfo',
-						action: 'Get instagram posts info',
+						action: 'Get Instagram posts info',
 						description: 'Get details about an Instagram post',
-					},
-					{
-						name: 'Profiles Info',
-						value: 'profilesInfo',
-						action: 'Get instagram profiles info',
-						description: 'Get details about an Instagram profile',
 					},
 					{
 						name: 'Reels by Profile',
 						value: 'reelsByProfile',
-						action: 'Get instagram reels by profile',
+						action: 'Get Instagram reels by profile',
 						description: 'Get Instagram reels from a profile',
 					},
 					{
 						name: 'Reels Info',
 						value: 'reelsInfo',
-						action: 'Get instagram reels info',
+						action: 'Get Instagram reels info',
 						description: 'Get details about an Instagram Reel',
 					},
 				],
