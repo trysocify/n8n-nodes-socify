@@ -1,0 +1,13 @@
+{
+  "node": "n8n-nodes-socify.socify",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Data & Storage", "Marketing"],
+  "resources": {
+    "primaryDocumentation": [
+      {
+        "url": "https://trysocify.com/docs/quickstart"
+      }
+    ]
+  }
+}

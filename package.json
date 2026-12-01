@@ -1,0 +1,55 @@
+{
+  "name": "n8n-nodes-socify",
+  "version": "0.1.0",
+  "description": "n8n node for Socify /data/v1 endpoints",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "socify",
+    "tiktok",
+    "instagram",
+    "social-media",
+    "scraping"
+  ],
+  "license": "MIT",
+  "homepage": "https://trysocify.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trysocify/n8n-nodes-socify.git"
+  },
+  "bugs": {
+    "url": "https://github.com/trysocify/n8n-nodes-socify/issues"
+  },
+  "author": {
+    "name": "Socify",
+    "email": "hello@trysocify.com"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && npm run copy:assets",
+    "copy:assets": "mkdir -p dist/nodes/Socify && cp nodes/Socify/*.svg nodes/Socify/*.json dist/nodes/Socify/",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/SocifyApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Socify/Socify.node.js"
+    ]
+  },
+  "dependencies": {
+    "n8n-workflow": "^2.49.7"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
