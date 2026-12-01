@@ -1,11 +1,11 @@
 import type {
 	IDataObject,
 	IExecuteFunctions,
+	IHttpRequestOptions,
 	INodeExecutionData,
 	INodeProperties,
 	INodeType,
 	INodeTypeDescription,
-	IRequestOptions,
 } from 'n8n-workflow';
 import { NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 
@@ -274,7 +274,7 @@ export class Socify implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Socify',
 		name: 'socify',
-		icon: 'file:socify.svg',
+		icon: { light: 'file:socify.svg', dark: 'file:socify.dark.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["resource"] + ": " + $parameter["operation"]}}',
@@ -314,52 +314,52 @@ export class Socify implements INodeType {
 				},
 				options: [
 					{
-						name: 'Profiles Info',
-						value: 'profilesInfo',
-						action: 'TikTok profiles info',
-						description: 'Get details about a TikTok profile.',
-					},
-					{
-						name: 'Videos by Profile',
-						value: 'videosByProfile',
-						action: 'TikTok videos by profile',
-						description: 'Get videos from a TikTok profile.',
-					},
-					{
-						name: 'Videos by Hashtag',
-						value: 'videosByHashtag',
-						action: 'TikTok videos by hashtag',
-						description: 'Get TikTok videos by hashtag.',
-					},
-					{
-						name: 'Videos by Keyword',
-						value: 'videosByKeyword',
-						action: 'TikTok videos by keyword',
-						description: 'Get TikTok videos by keyword.',
-					},
-					{
-						name: 'Videos Info',
-						value: 'videosInfo',
-						action: 'TikTok videos info',
-						description: 'Get details about a TikTok video.',
-					},
-					{
 						name: 'Products by Keyword',
 						value: 'productsByKeyword',
-						action: 'TikTok products by keyword',
-						description: 'Get TikTok Shop products by keyword.',
+						action: 'Get tik tok products by keyword',
+						description: 'Get TikTok Shop products by keyword',
 					},
 					{
 						name: 'Products by Shop',
 						value: 'productsByShop',
-						action: 'TikTok products by shop',
-						description: 'Get TikTok Shop products by shop URL.',
+						action: 'Get tik tok products by shop',
+						description: 'Get TikTok Shop products by shop URL',
 					},
 					{
 						name: 'Products Info',
 						value: 'productsInfo',
-						action: 'TikTok products info',
-						description: 'Get details about a TikTok Shop product.',
+						action: 'Get tik tok products info',
+						description: 'Get details about a TikTok Shop product',
+					},
+					{
+						name: 'Profiles Info',
+						value: 'profilesInfo',
+						action: 'Get tik tok profiles info',
+						description: 'Get details about a TikTok profile',
+					},
+					{
+						name: 'Videos by Hashtag',
+						value: 'videosByHashtag',
+						action: 'Get tik tok videos by hashtag',
+						description: 'Get TikTok videos by hashtag',
+					},
+					{
+						name: 'Videos by Keyword',
+						value: 'videosByKeyword',
+						action: 'Get tik tok videos by keyword',
+						description: 'Get TikTok videos by keyword',
+					},
+					{
+						name: 'Videos by Profile',
+						value: 'videosByProfile',
+						action: 'Get tik tok videos by profile',
+						description: 'Get videos from a TikTok profile',
+					},
+					{
+						name: 'Videos Info',
+						value: 'videosInfo',
+						action: 'Get tik tok videos info',
+						description: 'Get details about a TikTok video',
 					},
 				],
 				default: 'profilesInfo',
@@ -374,34 +374,34 @@ export class Socify implements INodeType {
 				},
 				options: [
 					{
-						name: 'Profiles Info',
-						value: 'profilesInfo',
-						action: 'Instagram profiles info',
-						description: 'Get details about an Instagram profile.',
-					},
-					{
 						name: 'Posts by Profile',
 						value: 'postsByProfile',
-						action: 'Instagram posts by profile',
-						description: 'Get Instagram posts from a profile.',
+						action: 'Get instagram posts by profile',
+						description: 'Get Instagram posts from a profile',
 					},
 					{
 						name: 'Posts Info',
 						value: 'postsInfo',
-						action: 'Instagram posts info',
-						description: 'Get details about an Instagram post.',
+						action: 'Get instagram posts info',
+						description: 'Get details about an Instagram post',
+					},
+					{
+						name: 'Profiles Info',
+						value: 'profilesInfo',
+						action: 'Get instagram profiles info',
+						description: 'Get details about an Instagram profile',
 					},
 					{
 						name: 'Reels by Profile',
 						value: 'reelsByProfile',
-						action: 'Instagram reels by profile',
-						description: 'Get Instagram reels from a profile.',
+						action: 'Get instagram reels by profile',
+						description: 'Get Instagram reels from a profile',
 					},
 					{
 						name: 'Reels Info',
 						value: 'reelsInfo',
-						action: 'Instagram reels info',
-						description: 'Get details about an Instagram Reel.',
+						action: 'Get instagram reels info',
+						description: 'Get details about an Instagram Reel',
 					},
 				],
 				default: 'profilesInfo',
@@ -437,7 +437,7 @@ export class Socify implements INodeType {
 			const extraQs = buildQuery.call(this, i, config.defaultQs);
 			const qs: IDataObject = { object: config.object, ...extraQs };
 
-			const options: IRequestOptions = {
+			const options: IHttpRequestOptions = {
 				method: 'POST',
 				url: `${baseUrl}/data/v1`,
 				qs,
@@ -445,7 +445,7 @@ export class Socify implements INodeType {
 				json: true,
 			};
 
-			const response = await this.helpers.requestWithAuthentication.call(
+			const response = await this.helpers.httpRequestWithAuthentication.call(
 				this,
 				'socifyApi',
 				options,

@@ -104,10 +104,16 @@ Full Socify API docs: [trysocify.com/docs/quickstart](https://trysocify.com/docs
 git clone https://github.com/trysocify/n8n-nodes-socify.git
 cd n8n-nodes-socify
 npm install
+npm run lint
 npm run build
+# or: npm run dev  (builds + starts n8n with this node loaded)
 ```
 
-Point n8n at the built package (or install it into your n8n custom nodes directory), then restart n8n.
+Point n8n at the built package (or use `npm run dev`), then open http://localhost:5678.
+
+### Publish
+
+Releases go through GitHub Actions with npm provenance (`npm run release` → tag → `.github/workflows/publish.yml`).
 
 ## License
 

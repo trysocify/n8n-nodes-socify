@@ -1,5 +1,6 @@
 import type {
 	IAuthenticateGeneric,
+	Icon,
 	ICredentialTestRequest,
 	ICredentialType,
 	INodeProperties,
@@ -9,6 +10,8 @@ export class SocifyApi implements ICredentialType {
 	name = 'socifyApi';
 
 	displayName = 'Socify API';
+
+	icon: Icon = { light: 'file:../icons/socify.svg', dark: 'file:../icons/socify.dark.svg' };
 
 	documentationUrl = 'https://trysocify.com/docs/quickstart';
 
@@ -27,7 +30,7 @@ export class SocifyApi implements ICredentialType {
 			name: 'baseUrl',
 			type: 'string',
 			default: 'https://api.trysocify.com',
-			description: 'Socify API host (no trailing slash).',
+			description: 'Socify API host (no trailing slash)',
 		},
 	];
 

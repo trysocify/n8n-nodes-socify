@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-socify",
   "version": "0.1.0",
-  "description": "n8n node for Socify /data/v1 endpoints",
+  "description": "n8n community node for Socify — TikTok & Instagram data",
   "keywords": [
     "n8n-community-node-package",
     "n8n",
@@ -24,18 +24,21 @@
     "name": "Socify",
     "email": "hello@trysocify.com"
   },
-  "main": "index.js",
   "scripts": {
-    "build": "tsc && npm run copy:assets",
-    "copy:assets": "mkdir -p dist/nodes/Socify && cp nodes/Socify/*.svg nodes/Socify/*.json dist/nodes/Socify/",
-    "dev": "tsc --watch",
-    "prepublishOnly": "npm run build"
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
   },
   "files": [
     "dist"
   ],
   "n8n": {
     "n8nNodesApiVersion": 1,
+    "strict": true,
     "credentials": [
       "dist/credentials/SocifyApi.credentials.js"
     ],
@@ -43,11 +46,12 @@
       "dist/nodes/Socify/Socify.node.js"
     ]
   },
-  "dependencies": {
-    "n8n-workflow": "^2.49.7"
-  },
   "devDependencies": {
-    "typescript": "^5.8.2"
+    "@n8n/node-cli": "^1.4.1",
+    "eslint": "^9.39.4",
+    "prettier": "^3.8.3",
+    "release-it": "^19.0.0",
+    "typescript": "^5.9.3"
   },
   "peerDependencies": {
     "n8n-workflow": "*"
